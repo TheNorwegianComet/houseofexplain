@@ -19,6 +19,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Hovedmeny">
         <a href="index.html" aria-current="page">Hjem</a>
         <a href="setup.html">Kom i gang</a>
+        <a href="plans.html">Priser</a>
         <a href="about.html">Om oss</a>
         <a href="faq.html">FAQ</a>
         <a class="btn btn-primary btn-sm" href="contact.html">Book en demo</a>
@@ -35,7 +36,7 @@
     <section class="journey" id="klinikken">
       <div class="journey-sticky">
         <div class="container journey-inner">
-          <div class="journey-head" id="journey-head">
+          <div class="journey-head intro" id="journey-head">
             <p class="eyebrow">AI-assistent for tannklinikker</p>
             <h1>Kunstig intelligens.<br><span class="accent-italic">Ekte omsorg.</span></h1>
             <p class="lead">Smila svarer pasientene, fyller kalenderen og avlaster teamet – døgnet rundt. Rull nedover og bli med inn i klinikken.</p>
@@ -51,9 +52,16 @@
                 <svg class="dollhouse-svg" viewBox="0 0 720 600" role="img" aria-label="Tverrsnitt av en tannklinikk med fire rom: resepsjon, venterom, behandlingsrom og kirurgirom">
 
                   <!-- Himmel og bakke -->
-                  <circle cx="656" cy="66" r="30" fill="#c7c0c2" stroke="#0f0f0f" stroke-width="3"/>
-                  <ellipse cx="98" cy="84" rx="42" ry="14" fill="#efeceb" opacity="0.9"/>
-                  <ellipse cx="140" cy="96" rx="30" ry="11" fill="#efeceb" opacity="0.7"/>
+                  <circle class="dh-sun" cx="656" cy="66" r="30" fill="#c7c0c2" stroke="#0f0f0f" stroke-width="3"/>
+                  <g class="dh-clouds">
+                    <ellipse cx="98" cy="84" rx="42" ry="14" fill="#efeceb" opacity="0.9"/>
+                    <ellipse cx="140" cy="96" rx="30" ry="11" fill="#efeceb" opacity="0.7"/>
+                  </g>
+                  <g class="dh-smoke" aria-hidden="true">
+                    <circle class="s1" cx="555" cy="88" r="7" fill="#6b6466"/>
+                    <circle class="s2" cx="559" cy="88" r="5" fill="#6b6466"/>
+                    <circle class="s3" cx="551" cy="88" r="6" fill="#6b6466"/>
+                  </g>
                   <rect x="20" y="540" width="680" height="4" rx="2" fill="#0f0f0f" opacity="0.25"/>
 
                   <!-- Pipe og tak -->
@@ -284,33 +292,33 @@
           <h2>Én assistent.<br><span class="accent-italic">Tusen oppgaver.</span></h2>
           <p class="lead">Smila er trent på tannhelse og lærer klinikken din å kjenne – rutiner, priser og tonefall – før hun møter en eneste pasient.</p>
         </div>
-        <div class="card-grid">
-          <div class="card reveal">
+        <div class="card-grid" data-stagger>
+          <div class="card">
             <div class="card-icon" aria-hidden="true">📞</div>
             <h3>Alle kanaler, samtidig</h3>
             <p>Telefon, chat, SMS og e-post – Smila svarer overalt på én gang, uten ventetid og uten å miste tålmodigheten.</p>
           </div>
-          <div class="card reveal reveal-d1">
+          <div class="card">
             <div class="card-icon" aria-hidden="true">📅</div>
             <h3>Smart timebooking</h3>
             <p>Finner ledige luker, booker, flytter og bekrefter timer direkte i kalenderen deres – helt uten dobbeltbookinger.</p>
           </div>
-          <div class="card reveal reveal-d2">
+          <div class="card">
             <div class="card-icon" aria-hidden="true">🔔</div>
             <h3>Recall og påminnelser</h3>
             <p>Følger opp innkallinger og sender vennlige påminnelser som faktisk blir lest. Færre no-shows, fullere kalender.</p>
           </div>
-          <div class="card reveal">
+          <div class="card">
             <div class="card-icon" aria-hidden="true">💬</div>
             <h3>Pris og forsikring</h3>
             <p>Svarer presist på det pasientene lurer mest på: hva koster det, hva dekkes, og hva skjer i timen.</p>
           </div>
-          <div class="card reveal reveal-d1">
+          <div class="card">
             <div class="card-icon" aria-hidden="true">🌍</div>
             <h3>Snakker alle språk</h3>
             <p>Norsk, engelsk, polsk, arabisk – Smila møter pasientene på over 40 språk, med samme varme tone.</p>
           </div>
-          <div class="card reveal reveal-d2">
+          <div class="card">
             <div class="card-icon" aria-hidden="true">📊</div>
             <h3>Innsikt og rapporter</h3>
             <p>Se hva pasientene spør om, når de tar kontakt og hvor mange bookinger Smila henter inn hver uke.</p>
@@ -357,7 +365,7 @@
               <a class="btn btn-primary" href="setup.html">Se hele oppsettet</a>
             </div>
           </div>
-          <div class="steps reveal reveal-d1">
+          <div class="steps" data-stagger>
             <div class="step">
               <div>
                 <h3>Vi blir kjent</h3>
@@ -388,8 +396,8 @@
           <p class="eyebrow">Fra klinikkene</p>
           <h2>Ikke ta vårt ord for det</h2>
         </div>
-        <div class="quote-grid">
-          <div class="quote-card reveal">
+        <div class="quote-grid" data-stagger>
+          <div class="quote-card">
             <blockquote>Vi våknet til åtte nye bookinger etter helgen. Åtte! Smila hadde tatt dem alle mens vi var hjemme.</blockquote>
             <div class="quote-who">
               <span class="avatar av-primary" aria-hidden="true">ML</span>
@@ -399,7 +407,7 @@
               </div>
             </div>
           </div>
-          <div class="quote-card reveal reveal-d1">
+          <div class="quote-card">
             <blockquote>Resepsjonen vår har endelig tid til pasientene som faktisk står i døren. Telefonkøen er borte.</blockquote>
             <div class="quote-who">
               <span class="avatar" aria-hidden="true">JE</span>
@@ -409,7 +417,7 @@
               </div>
             </div>
           </div>
-          <div class="quote-card reveal reveal-d2">
+          <div class="quote-card">
             <blockquote>Jeg var skeptisk til AI. Men Smila føles ikke som en robot – pasientene skryter av servicen.</blockquote>
             <div class="quote-who">
               <span class="avatar av-gold" aria-hidden="true">AH</span>
@@ -448,6 +456,7 @@
           <ul class="footer-links">
             <li><a href="index.html">Hjem</a></li>
             <li><a href="setup.html">Kom i gang</a></li>
+            <li><a href="plans.html">Priser</a></li>
             <li><a href="about.html">Om oss</a></li>
             <li><a href="faq.html">FAQ</a></li>
             <li><a href="contact.html">Kontakt</a></li>

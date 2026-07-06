@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Priser – Smila</title>
+  <meta name="description" content="Enkle priser for Smila, AI-assistenten for tannklinikker: fast månedspris, ingen bindingstid, og alt du trenger for å komme i gang er inkludert.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦷</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">smila<span>.</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Hovedmeny">
+        <a href="index.html">Hjem</a>
+        <a href="setup.html">Kom i gang</a>
+        <a href="plans.html" aria-current="page">Priser</a>
+        <a href="about.html">Om oss</a>
+        <a href="faq.html">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="contact.html">Book en demo</a>
+      </nav>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Meny">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero center">
+      <div class="hero-blob hero-blob-1"></div>
+      <div class="container intro">
+        <p class="eyebrow">Priser</p>
+        <h1>Én månedspris.<br><span class="accent-italic">Hele klinikken.</span></h1>
+        <p class="lead">Ingen oppstartskostnad, ingen bindingstid, ingen overraskelser. Velg planen som passer klinikken din – og bytt når dere vil.</p>
+        <div class="billing-toggle" id="billing-toggle" role="group" aria-label="Faktureringsperiode">
+          <button type="button" data-billing="monthly" class="active" aria-pressed="true">Månedlig</button>
+          <button type="button" data-billing="annual" aria-pressed="false">Årlig <span class="save">−15&nbsp;%</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planene -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="plan-grid" data-stagger>
+          <div class="plan-card">
+            <h3>Start</h3>
+            <p class="plan-desc">For den mindre klinikken som vil slutte å miste henvendelser.</p>
+            <div class="plan-price">
+              <span class="amount" data-monthly="2990" data-annual="2540">2 990</span>
+              <span class="per">kr/mnd</span>
+            </div>
+            <p class="plan-note" data-billing-note>per måned, uten bindingstid</p>
+            <ul class="plan-features">
+              <li>Chat på nettsiden – døgnet rundt</li>
+              <li>Smart timebooking rett i kalenderen</li>
+              <li>Recall og vennlige påminnelser</li>
+              <li>Support på e-post og chat</li>
+            </ul>
+            <a class="btn btn-ghost" href="contact.html">Kom i gang</a>
+          </div>
+
+          <div class="plan-card featured">
+            <span class="plan-badge">Mest valgt</span>
+            <h3>Klinikk</h3>
+            <p class="plan-desc">For klinikken som vil ha full dekning i alle kanaler.</p>
+            <div class="plan-price">
+              <span class="amount" data-monthly="4990" data-annual="4240">4 990</span>
+              <span class="per">kr/mnd</span>
+            </div>
+            <p class="plan-note" data-billing-note>per måned, uten bindingstid</p>
+            <ul class="plan-features">
+              <li>Alt i Start</li>
+              <li>Telefon og SMS i tillegg til chat</li>
+              <li>Integrasjon med journalsystemet</li>
+              <li>Innsikt og rapporter hver uke</li>
+              <li>Prioritert support</li>
+            </ul>
+            <a class="btn btn-light" href="contact.html">Book en demo</a>
+          </div>
+
+          <div class="plan-card">
+            <h3>Kjede</h3>
+            <p class="plan-desc">For kjeder og klinikker med flere lokasjoner.</p>
+            <div class="plan-price">
+              <span class="amount">Tilbud</span>
+            </div>
+            <p class="plan-note">skreddersydd for dere</p>
+            <ul class="plan-features">
+              <li>Alt i Klinikk</li>
+              <li>Flere lokasjoner i felles dashbord</li>
+              <li>Dedikert rådgiver</li>
+              <li>SLA og utvidet databehandleravtale</li>
+            </ul>
+            <a class="btn btn-ghost" href="contact.html">Kontakt oss</a>
+          </div>
+        </div>
+        <p class="plans-note">Alle priser er eks. mva. Ingen bindingstid – avslutt med én måneds varsel, og ta med dere alle dataene.</p>
+      </div>
+    </section>
+
+    <!-- Inkludert i alle planer -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="center reveal">
+          <p class="eyebrow">Inkludert i alle planer</p>
+          <h2>Ingen stjerner i liten skrift</h2>
+          <p class="lead">Uansett plan får dere alt som skal til for at Smila gjør en god jobb fra dag én.</p>
+        </div>
+        <div class="card-grid" data-stagger>
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">🔒</div>
+            <h3>Norsk datalagring</h3>
+            <p>All data lagres kryptert i Norge, med databehandleravtale og full sporbarhet – i alle planer.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">💬</div>
+            <h3>Ubegrensede samtaler</h3>
+            <p>Vi teller ikke meldinger eller minutter. Smila svarer så mange pasienter som tar kontakt.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">🚀</div>
+            <h3>Oppsett og opplæring</h3>
+            <p>Hele oppsettet på under 14 dager er inkludert i prisen – ingen konsulenttimer på toppen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ofte stilt om pris -->
+    <section class="section">
+      <div class="container">
+        <div class="faq-group reveal">
+          <h2>Ofte stilt om pris</h2>
+          <details class="faq-item">
+            <summary>Kan vi prøve før vi bestemmer oss?</summary>
+            <div class="faq-body">
+              <p>Ja. Etter demoen setter vi gjerne opp en pilot der Smila svarer på nettsiden deres i 30 dager, så ser dere svart på hvitt hvor mange henvendelser og bookinger hun tar – før dere signerer noe.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Kan vi bytte plan underveis?</summary>
+            <div class="faq-body">
+              <p>Når som helst. Oppgradering gjelder fra dagen dere bytter, nedgradering fra neste fakturaperiode. Ingen gebyrer, ingen drama.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Hva skjer hvis vi sier opp?</summary>
+            <div class="faq-body">
+              <p>Avtalen løper ut måneden, dere får med dere alle dataene deres, og Smila sier pent farvel. Vi tror på å være så gode at dere vil bli – ikke på å låse dere inne.</p>
+            </div>
+          </details>
+          <p style="margin-top: 1.2rem;">Flere spørsmål? <a href="faq.html">Se hele FAQ-en</a> eller <a href="contact.html">ta kontakt</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Usikker på hvilken plan som passer?</h2>
+          <p>Book en demo, så regner vi på det sammen – med klinikkens egne tall.</p>
+          <a class="btn btn-light" href="contact.html">Book en demo</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">smila<span>.</span></a>
+          <p>Kunstig intelligens med ekte omsorg. Smila svarer, booker og avlaster – så klinikken din kan konsentrere seg om pasientene.</p>
+        </div>
+        <div>
+          <h4>Utforsk</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Hjem</a></li>
+            <li><a href="setup.html">Kom i gang</a></li>
+            <li><a href="plans.html">Priser</a></li>
+            <li><a href="about.html">Om oss</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kontakt</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:hei@smila.no">hei@smila.no</a></li>
+            <li><a href="tel:+4721000000">+47 21 00 00 00</a></li>
+            <li><a href="contact.html">Storgata 12, 0155 Oslo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Ressurser</h4>
+          <ul class="footer-links">
+            <li><a href="faq.html">Ofte stilte spørsmål</a></li>
+            <li><a href="setup.html">Integrasjoner</a></li>
+            <li><a href="about.html">Historien vår</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Smila AS. Alle rettigheter reservert.</span>
+        <span>Demoside – designkonsept inspirert av <a href="https://kriss.ai" rel="noopener">kriss.ai</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

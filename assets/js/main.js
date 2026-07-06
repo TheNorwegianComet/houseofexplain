@@ -2,7 +2,51 @@
 (function () {
   "use strict";
 
+  document.documentElement.classList.add("js");
+
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+  /* ---------- Sideovergang (gardin) ---------- */
+
+  if (!prefersReducedMotion && !window.__SPA_PREVIEW__) {
+    const curtain = document.createElement("div");
+    curtain.className = "pt-curtain";
+    document.body.appendChild(curtain);
+
+    if (sessionStorage.getItem("pt")) {
+      sessionStorage.removeItem("pt");
+      curtain.classList.add("reveal");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => curtain.classList.add("lift"));
+      });
+      setTimeout(() => curtain.classList.remove("reveal", "lift"), 900);
+    }
+
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[href]");
+      if (!a) return;
+      const href = a.getAttribute("href");
+      if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+      if (a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      sessionStorage.setItem("pt", "1");
+      curtain.classList.add("cover");
+      setTimeout(() => {
+        window.location.href = href;
+      }, 460);
+    });
+  }
+
+  /* ---------- Inngangsanimasjon på hero ---------- */
+
+  document.querySelectorAll(".intro").forEach((el) => {
+    Array.from(el.children).forEach((c, i) => c.style.setProperty("--i", i));
+  });
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => document.body.classList.add("is-loaded"));
+  });
 
   /* ---------- Mobilmeny + skygge på header ---------- */
 
@@ -32,7 +76,7 @@
 
   /* ---------- Egendefinert markør ---------- */
 
-  if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
+  if (!prefersReducedMotion && finePointer) {
     const dot = document.createElement("div");
     dot.className = "cursor-dot";
     document.body.appendChild(dot);
@@ -62,15 +106,78 @@
     follow();
   }
 
-  /* ---------- Scroll-avsløring ---------- */
+  /* ---------- Magnetiske knapper ---------- */
 
-  const revealEls = document.querySelectorAll(".reveal");
-  if (revealEls.length && "IntersectionObserver" in window && !prefersReducedMotion) {
+  if (!prefersReducedMotion && finePointer) {
+    document.querySelectorAll(".btn").forEach((btn) => {
+      btn.addEventListener("mousemove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const mx = e.clientX - r.left - r.width / 2;
+        const my = e.clientY - r.top - r.height / 2;
+        btn.style.transform = "translate(" + (mx * 0.14).toFixed(1) + "px, " + (my * 0.28).toFixed(1) + "px)";
+      });
+      btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "";
+      });
+    });
+  }
+
+  /* ---------- Ord-for-ord-avsløring av overskrifter ---------- */
+
+  const splitWords = (el) => {
+    let count = 0;
+    const walk = (node) => {
+      Array.from(node.childNodes).forEach((child) => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(" "));
+              return;
+            }
+            const outer = document.createElement("span");
+            outer.className = "aw";
+            const inner = document.createElement("span");
+            inner.className = "awi";
+            inner.textContent = part;
+            inner.style.setProperty("--d", (count * 45) + "ms");
+            outer.appendChild(inner);
+            frag.appendChild(outer);
+            count++;
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== "BR") {
+          walk(child);
+        }
+      });
+    };
+    walk(el);
+    el.classList.add("anim-text");
+  };
+
+  const animHeadings = [];
+  if (!prefersReducedMotion) {
+    document.querySelectorAll("main h2").forEach((h2) => {
+      splitWords(h2);
+      animHeadings.push(h2);
+    });
+  }
+
+  /* ---------- Scroll-avsløring (enkeltelementer, grupper og overskrifter) ---------- */
+
+  const revealEls = document.querySelectorAll(".reveal, [data-stagger]");
+
+  document.querySelectorAll("[data-stagger]").forEach((group) => {
+    Array.from(group.children).forEach((c, i) => c.style.setProperty("--i", i));
+  });
+
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            entry.target.classList.add(entry.target.classList.contains("anim-text") ? "in" : "is-visible");
             io.unobserve(entry.target);
           }
         });
@@ -78,8 +185,10 @@
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
     revealEls.forEach((el) => io.observe(el));
+    animHeadings.forEach((el) => io.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
+    animHeadings.forEach((el) => el.classList.add("in"));
   }
 
   /* ---------- Tellere i statistikkbandet ---------- */
@@ -175,6 +284,7 @@
     const cards = journey.querySelectorAll(".jroom");
     const dots = journey.querySelectorAll(".journey-progress i");
     const roomGroups = dollhouse.querySelectorAll(".dh-room");
+    const viewportEl = journey.querySelector(".dh-viewport");
 
     // Rekkefølgen på "kamera"-stoppene: oversikt, så rom for rom
     const ORDER = [null, "resepsjon", "venterom", "behandling", "kirurgi"];
@@ -185,6 +295,7 @@
       { s: 2.05, x: 19.2, y: 4.2 },
       { s: 2.05, x: -19.2, y: 4.2 },
     ];
+    const S_MAX = 2.05;
 
     const mq = window.matchMedia("(max-width: 960px)");
     const isStatic = () => mq.matches || prefersReducedMotion;
@@ -224,11 +335,40 @@
 
     roomChips.forEach((c) => c.addEventListener("click", () => setActive(c.dataset.room)));
 
-    /* Scroll-drevet kamera (dynamisk modus) */
+    /* Scroll-drevet kamera med dempet etterfølging */
 
     const smooth = (t) => {
       t = Math.max(0, Math.min(1, t));
       return t * t * (3 - 2 * t);
+    };
+
+    const cur = { s: 1, x: 0, y: 0 };
+    const target = { s: 1, x: 0, y: 0 };
+    let rafActive = false;
+
+    const renderCamera = () => {
+      const ds = target.s - cur.s;
+      const dx = target.x - cur.x;
+      const dy = target.y - cur.y;
+      if (Math.abs(ds) < 0.001 && Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) {
+        cur.s = target.s;
+        cur.x = target.x;
+        cur.y = target.y;
+        rafActive = false;
+      } else {
+        cur.s += ds * 0.16;
+        cur.x += dx * 0.16;
+        cur.y += dy * 0.16;
+        requestAnimationFrame(renderCamera);
+      }
+      scene.style.transform = "scale(" + cur.s.toFixed(4) + ") translate(" + cur.x.toFixed(3) + "%, " + cur.y.toFixed(3) + "%)";
+    };
+
+    const kickCamera = () => {
+      if (!rafActive) {
+        rafActive = true;
+        requestAnimationFrame(renderCamera);
+      }
     };
 
     const applyState = (state) => {
@@ -238,9 +378,6 @@
       dollhouse.classList.toggle("has-active", Boolean(key));
       roomGroups.forEach((g) => g.classList.toggle("active", g.dataset.room === key));
     };
-
-    const viewportEl = journey.querySelector(".dh-viewport");
-    const S_MAX = 2.05;
 
     const onScroll = () => {
       if (isStatic()) return;
@@ -263,9 +400,10 @@
       const ex = (((window.innerWidth * 0.4 - (vpr.left + vpr.width / 2)) / sw) * 100 / s) * zf;
       const ey = (((window.innerHeight * 0.52 - (vpr.top + vpr.height / 2)) / sh) * 100 / s) * zf;
 
-      const x = a.x + (b.x - a.x) * t + ex;
-      const y = a.y + (b.y - a.y) * t + ey;
-      scene.style.transform = "scale(" + s.toFixed(3) + ") translate(" + x.toFixed(2) + "%, " + y.toFixed(2) + "%)";
+      target.s = s;
+      target.x = a.x + (b.x - a.x) * t + ex;
+      target.y = a.y + (b.y - a.y) * t + ey;
+      kickCamera();
 
       const fade = Math.max(0, Math.min(1, (f - 0.12) / 0.45));
       head.style.opacity = String(1 - fade);
@@ -373,20 +511,113 @@
     }
   }
 
-  /* ---------- FAQ: lukk andre i samme gruppe ---------- */
+  /* ---------- FAQ: myk åpning/lukking + lukk andre i samme gruppe ---------- */
 
   document.querySelectorAll(".faq-group").forEach((group) => {
     const items = group.querySelectorAll(".faq-item");
+
+    const closeItem = (item) => {
+      const body = item.querySelector(".faq-body");
+      if (!item.open || !body) return;
+      if (prefersReducedMotion) {
+        item.open = false;
+        return;
+      }
+      body.style.overflow = "hidden";
+      body.style.height = body.scrollHeight + "px";
+      requestAnimationFrame(() => {
+        body.style.height = "0px";
+        body.style.opacity = "0";
+      });
+      body.addEventListener("transitionend", function done() {
+        body.removeEventListener("transitionend", done);
+        item.open = false;
+        body.style.height = "";
+        body.style.opacity = "";
+        body.style.overflow = "";
+      });
+    };
+
+    const openItem = (item) => {
+      const body = item.querySelector(".faq-body");
+      item.open = true;
+      if (prefersReducedMotion || !body) return;
+      body.style.overflow = "hidden";
+      body.style.height = "0px";
+      body.style.opacity = "0";
+      requestAnimationFrame(() => {
+        body.style.height = body.scrollHeight + "px";
+        body.style.opacity = "1";
+      });
+      body.addEventListener("transitionend", function done() {
+        body.removeEventListener("transitionend", done);
+        body.style.height = "";
+        body.style.overflow = "";
+      });
+    };
+
     items.forEach((item) => {
-      item.addEventListener("toggle", () => {
+      const summary = item.querySelector("summary");
+      if (!summary) return;
+      summary.addEventListener("click", (e) => {
+        e.preventDefault();
         if (item.open) {
+          closeItem(item);
+        } else {
           items.forEach((other) => {
-            if (other !== item) other.open = false;
+            if (other !== item) closeItem(other);
           });
+          openItem(item);
         }
       });
     });
   });
+
+  /* ---------- Prisveksler (planer) ---------- */
+
+  const billingToggle = document.getElementById("billing-toggle");
+
+  if (billingToggle) {
+    const buttons = billingToggle.querySelectorAll("button");
+    const prices = document.querySelectorAll("[data-monthly]");
+    const notes = document.querySelectorAll("[data-billing-note]");
+
+    const tweenPrice = (el, to) => {
+      const from = parseInt(el.textContent.replace(/\D/g, ""), 10) || 0;
+      if (prefersReducedMotion || !from) {
+        el.textContent = to.toLocaleString("nb-NO");
+        return;
+      }
+      const start = performance.now();
+      const dur = 420;
+      const tick = (now) => {
+        const t = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(from + (to - from) * eased).toLocaleString("nb-NO");
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const setBilling = (mode) => {
+      buttons.forEach((b) => {
+        const on = b.dataset.billing === mode;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      prices.forEach((el) => {
+        tweenPrice(el, parseInt(mode === "annual" ? el.dataset.annual : el.dataset.monthly, 10));
+      });
+      notes.forEach((el) => {
+        el.textContent = mode === "annual"
+          ? "per måned, fakturert årlig"
+          : "per måned, uten bindingstid";
+      });
+    };
+
+    buttons.forEach((b) => b.addEventListener("click", () => setBilling(b.dataset.billing)));
+    setBilling("monthly");
+  }
 
   /* ---------- Kontaktskjema (demo) ---------- */
 
