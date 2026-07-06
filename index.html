@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smila – AI-assistenten for tannklinikker</title>
+  <meta name="description" content="Smila svarer pasientene dine på sekunder, booker timer og avlaster teamet – døgnet rundt. Kunstig intelligens med ekte omsorg, laget for tannklinikker.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦷</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">smila<span>.</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Hovedmeny">
+        <a href="index.html" aria-current="page">Hjem</a>
+        <a href="setup.html">Kom i gang</a>
+        <a href="about.html">Om oss</a>
+        <a href="faq.html">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="contact.html">Book en demo</a>
+      </nav>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Meny">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-blob hero-blob-1"></div>
+      <div class="hero-blob hero-blob-2"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">AI-assistent for tannklinikker</p>
+          <h1>Kunstig intelligens.<br><span class="accent-italic">Ekte omsorg.</span></h1>
+          <p class="lead">Smila svarer pasientene dine på sekunder, fyller kalenderen og avlaster teamet – døgnet rundt. Slik at menneskene i klinikken kan gjøre det de er best til: å ta vare på pasientene.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="contact.html">Book en demo</a>
+            <a class="btn btn-ghost" href="#klinikken">Se hvordan det virker</a>
+          </div>
+          <p class="hero-note"><span class="dot"></span> Svarer på under 5 sekunder – 24 timer i døgnet</p>
+        </div>
+        <div class="hero-visual">
+          <div class="chat-window" aria-label="Eksempel på en samtale med Smila">
+            <div class="chat-head">
+              <div class="chat-avatar" aria-hidden="true">S</div>
+              <div>
+                <strong>Smila</strong>
+                <span class="chat-status">Alltid på jobb</span>
+              </div>
+            </div>
+            <div class="chat-body" id="chat-body"></div>
+            <div class="chat-input">
+              <span>Skriv en melding …</span>
+              <button class="chat-send" type="button" aria-label="Send" tabindex="-1">➤</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Booker timer mens du sover <i class="sep">✳</i> Svarer på under 5 sekunder <i class="sep">✳</i> Snakker over 40 språk <i class="sep">✳</i> Integrert med journalsystemet <i class="sep">✳</i> AI med menneskelig varme <i class="sep">✳</i></span>
+        <span>Booker timer mens du sover <i class="sep">✳</i> Svarer på under 5 sekunder <i class="sep">✳</i> Snakker over 40 språk <i class="sep">✳</i> Integrert med journalsystemet <i class="sep">✳</i> AI med menneskelig varme <i class="sep">✳</i></span>
+      </div>
+    </div>
+
+    <!-- Dukkehuset -->
+    <section class="section dollhouse-section" id="klinikken">
+      <div class="container">
+        <div class="center reveal">
+          <p class="eyebrow">Bli med inn</p>
+          <h2>Ett hus. <span class="accent-italic">Hele klinikken.</span></h2>
+          <p class="lead">Smila jobber i alle rom samtidig. Klikk deg rundt i klinikken og se hvordan hun hjelper til – fra resepsjonen til kirurgirommet.</p>
+        </div>
+
+        <div class="dollhouse-grid">
+          <figure class="dollhouse-figure reveal">
+            <svg class="dollhouse-svg" viewBox="0 0 720 600" role="img" aria-label="Tverrsnitt av en tannklinikk med fire rom: resepsjon, venterom, behandlingsrom og kirurgirom">
+
+              <!-- Himmel og bakke -->
+              <circle cx="656" cy="66" r="30" fill="#f7e8c8" stroke="#e9b44c" stroke-width="3"/>
+              <ellipse cx="98" cy="84" rx="42" ry="14" fill="#ffffff" opacity="0.85"/>
+              <ellipse cx="140" cy="96" rx="30" ry="11" fill="#ffffff" opacity="0.7"/>
+              <rect x="20" y="540" width="680" height="4" rx="2" fill="#e0d2bd"/>
+
+              <!-- Pipe og tak -->
+              <rect x="540" y="96" width="30" height="66" rx="4" fill="#2c241d"/>
+              <polygon points="64,192 360,70 656,192" fill="#d95b29"/>
+              <circle cx="360" cy="142" r="20" fill="#faf4ea" stroke="#2c241d" stroke-width="3"/>
+              <text x="360" y="151" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="24" font-style="italic" fill="#d95b29">s</text>
+
+              <!-- Behandlingsrommet (oppe til venstre) -->
+              <g class="dh-room" data-room="behandling" tabindex="0" role="button" aria-label="Behandlingsrommet – se hvordan Smila hjelper her">
+                <rect class="room-bg" x="84" y="190" width="276" height="170" fill="#f6e3d0"/>
+                <line x1="250" y1="192" x2="250" y2="234" stroke="#2c241d" stroke-width="3"/>
+                <circle cx="250" cy="243" r="10" fill="#e9b44c" stroke="#2c241d" stroke-width="2.5"/>
+                <rect x="120" y="252" width="36" height="44" rx="6" fill="#ffffff" stroke="#2c241d" stroke-width="2.5"/>
+                <path d="M130 268 q8 -10 16 0 q-2 14 -8 14 q-6 0 -8 -14 z" fill="#f6e3d0" stroke="#2c241d" stroke-width="2"/>
+                <rect x="170" y="344" width="70" height="8" rx="4" fill="#55483e"/>
+                <rect x="200" y="328" width="10" height="18" fill="#55483e"/>
+                <rect x="160" y="310" width="96" height="18" rx="9" fill="#d95b29" transform="rotate(-10 208 319)"/>
+                <circle cx="256" cy="298" r="9" fill="#d95b29"/>
+                <rect x="290" y="310" width="48" height="50" rx="4" fill="#ffffff" stroke="#2c241d" stroke-width="2.5"/>
+                <line x1="290" y1="335" x2="338" y2="335" stroke="#2c241d" stroke-width="2"/>
+                <g class="dh-hotspot">
+                  <circle class="hotspot-ring" cx="112" cy="218" r="13" fill="none" stroke="#d95b29" stroke-width="2"/>
+                  <circle cx="112" cy="218" r="13" fill="#d95b29"/>
+                  <text x="112" y="223" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">3</text>
+                  <text x="134" y="223" font-family="DM Sans, sans-serif" font-size="14" font-weight="600" fill="#2c241d">Behandling</text>
+                </g>
+              </g>
+
+              <!-- Kirurgirommet (oppe til høyre) -->
+              <g class="dh-room" data-room="kirurgi" tabindex="0" role="button" aria-label="Kirurgirommet – se hvordan Smila hjelper her">
+                <rect class="room-bg" x="360" y="190" width="276" height="170" fill="#dce9e0"/>
+                <rect x="470" y="238" width="32" height="32" rx="8" fill="#ffffff" stroke="#2c241d" stroke-width="2.5"/>
+                <line x1="486" y1="245" x2="486" y2="263" stroke="#d95b29" stroke-width="4" stroke-linecap="round"/>
+                <line x1="477" y1="254" x2="495" y2="254" stroke="#d95b29" stroke-width="4" stroke-linecap="round"/>
+                <rect x="550" y="248" width="60" height="42" rx="6" fill="#2c241d"/>
+                <polyline points="558,269 568,269 573,260 579,278 585,269 602,269" fill="none" stroke="#4cc38a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="576" y="290" width="8" height="56" fill="#55483e"/>
+                <rect x="560" y="346" width="40" height="8" rx="4" fill="#55483e"/>
+                <rect x="420" y="314" width="110" height="14" rx="7" fill="#ffffff" stroke="#2c241d" stroke-width="2.5"/>
+                <rect x="432" y="328" width="9" height="30" fill="#55483e"/>
+                <rect x="508" y="328" width="9" height="30" fill="#55483e"/>
+                <rect x="378" y="304" width="34" height="54" rx="4" fill="#ffffff" stroke="#2c241d" stroke-width="2.5"/>
+                <line x1="378" y1="331" x2="412" y2="331" stroke="#2c241d" stroke-width="2"/>
+                <g class="dh-hotspot">
+                  <circle class="hotspot-ring" cx="386" cy="218" r="13" fill="none" stroke="#d95b29" stroke-width="2"/>
+                  <circle cx="386" cy="218" r="13" fill="#d95b29"/>
+                  <text x="386" y="223" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">4</text>
+                  <text x="408" y="223" font-family="DM Sans, sans-serif" font-size="14" font-weight="600" fill="#2c241d">Kirurgi</text>
+                </g>
+              </g>
+
+              <!-- Resepsjonen (nede til venstre) -->
+              <g class="dh-room" data-room="resepsjon" tabindex="0" role="button" aria-label="Resepsjonen – se hvordan Smila hjelper her">
+                <rect class="room-bg" x="84" y="360" width="276" height="170" fill="#f7eddc"/>
+                <ellipse cx="255" cy="420" rx="30" ry="18" fill="#ffffff" stroke="#2c241d" stroke-width="2.5"/>
+                <path d="M238 434 l-9 12 l17 -5 z" fill="#ffffff" stroke="#2c241d" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="245" cy="420" r="2.6" fill="#2c241d"/>
+                <circle cx="255" cy="420" r="2.6" fill="#2c241d"/>
+                <circle cx="265" cy="420" r="2.6" fill="#2c241d"/>
+                <circle cx="195" cy="444" r="13" fill="#eab08a" stroke="#2c241d" stroke-width="2.5"/>
+                <path d="M182 442 a13 13 0 0 1 8 -10" fill="none" stroke="#2c241d" stroke-width="3" stroke-linecap="round"/>
+                <rect x="176" y="456" width="38" height="16" rx="8" fill="#2f6b5b"/>
+                <rect x="130" y="468" width="130" height="12" rx="6" fill="#d95b29"/>
+                <rect x="138" y="480" width="114" height="50" fill="#efd9bd" stroke="#2c241d" stroke-width="2.5"/>
+                <rect x="146" y="458" width="20" height="8" rx="3" fill="#2c241d"/>
+                <circle cx="327" cy="486" r="14" fill="#2f6b5b"/>
+                <circle cx="315" cy="473" r="10" fill="#3d8570"/>
+                <circle cx="338" cy="470" r="9" fill="#3d8570"/>
+                <rect x="316" y="498" width="22" height="30" rx="3" fill="#b8461b"/>
+                <g class="dh-hotspot">
+                  <circle class="hotspot-ring" cx="112" cy="388" r="13" fill="none" stroke="#d95b29" stroke-width="2"/>
+                  <circle cx="112" cy="388" r="13" fill="#d95b29"/>
+                  <text x="112" y="393" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">1</text>
+                  <text x="134" y="393" font-family="DM Sans, sans-serif" font-size="14" font-weight="600" fill="#2c241d">Resepsjon</text>
+                </g>
+              </g>
+
+              <!-- Venterommet (nede til høyre) -->
+              <g class="dh-room" data-room="venterom" tabindex="0" role="button" aria-label="Venterommet – se hvordan Smila hjelper her">
+                <rect class="room-bg" x="360" y="360" width="276" height="170" fill="#f5dfd6"/>
+                <rect x="545" y="392" width="60" height="54" rx="8" fill="#cfe6ef" stroke="#2c241d" stroke-width="2.5"/>
+                <line x1="575" y1="392" x2="575" y2="446" stroke="#2c241d" stroke-width="2"/>
+                <line x1="545" y1="419" x2="605" y2="419" stroke="#2c241d" stroke-width="2"/>
+                <circle cx="425" cy="446" r="12" fill="#eab08a" stroke="#2c241d" stroke-width="2.5"/>
+                <path d="M416 440 a12 12 0 0 1 14 -5" fill="none" stroke="#2c241d" stroke-width="3" stroke-linecap="round"/>
+                <rect x="406" y="458" width="38" height="34" rx="10" fill="#e9b44c"/>
+                <rect x="390" y="450" width="8" height="50" rx="4" fill="#2f6b5b"/>
+                <rect x="390" y="490" width="56" height="10" rx="5" fill="#2f6b5b"/>
+                <rect x="395" y="500" width="7" height="30" fill="#55483e"/>
+                <rect x="434" y="500" width="7" height="30" fill="#55483e"/>
+                <rect x="472" y="488" width="44" height="8" rx="4" fill="#efd9bd" stroke="#2c241d" stroke-width="2"/>
+                <rect x="490" y="496" width="8" height="34" fill="#55483e"/>
+                <rect x="480" y="480" width="24" height="6" rx="2" fill="#d95b29"/>
+                <g class="dh-hotspot">
+                  <circle class="hotspot-ring" cx="386" cy="388" r="13" fill="none" stroke="#d95b29" stroke-width="2"/>
+                  <circle cx="386" cy="388" r="13" fill="#d95b29"/>
+                  <text x="386" y="393" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">2</text>
+                  <text x="408" y="393" font-family="DM Sans, sans-serif" font-size="14" font-weight="600" fill="#2c241d">Venterom</text>
+                </g>
+              </g>
+
+              <!-- Struktur -->
+              <line x1="360" y1="190" x2="360" y2="530" stroke="#2c241d" stroke-width="4"/>
+              <line x1="84" y1="360" x2="636" y2="360" stroke="#2c241d" stroke-width="4"/>
+              <rect x="84" y="190" width="552" height="340" fill="none" stroke="#2c241d" stroke-width="4"/>
+              <rect x="72" y="530" width="576" height="12" rx="4" fill="#2c241d"/>
+            </svg>
+          </figure>
+
+          <div class="reveal reveal-d1">
+            <div class="room-chips" role="group" aria-label="Velg rom">
+              <button class="room-chip" type="button" data-room="resepsjon" aria-pressed="false">1 · Resepsjon</button>
+              <button class="room-chip" type="button" data-room="venterom" aria-pressed="false">2 · Venterom</button>
+              <button class="room-chip" type="button" data-room="behandling" aria-pressed="false">3 · Behandling</button>
+              <button class="room-chip" type="button" data-room="kirurgi" aria-pressed="false">4 · Kirurgi</button>
+            </div>
+            <div class="room-panel" aria-live="polite">
+              <div class="room-panel-content" id="room-panel-content"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Funksjoner -->
+    <section class="section" id="funksjoner">
+      <div class="container">
+        <div class="center reveal">
+          <p class="eyebrow">Hva Smila gjør</p>
+          <h2>Én assistent. <span class="accent-italic">Tusen oppgaver.</span></h2>
+          <p class="lead">Smila er trent på tannhelse og lærer klinikken din å kjenne – rutiner, priser og tonefall – før hun møter en eneste pasient.</p>
+        </div>
+        <div class="card-grid">
+          <div class="card reveal">
+            <div class="card-icon" aria-hidden="true">📞</div>
+            <h3>Alle kanaler, samtidig</h3>
+            <p>Telefon, chat, SMS og e-post – Smila svarer overalt på én gang, uten ventetid og uten å miste tålmodigheten.</p>
+          </div>
+          <div class="card reveal reveal-d1">
+            <div class="card-icon icon-teal" aria-hidden="true">📅</div>
+            <h3>Smart timebooking</h3>
+            <p>Finner ledige luker, booker, flytter og bekrefter timer direkte i kalenderen deres – helt uten dobbeltbookinger.</p>
+          </div>
+          <div class="card reveal reveal-d2">
+            <div class="card-icon icon-gold" aria-hidden="true">🔔</div>
+            <h3>Recall og påminnelser</h3>
+            <p>Følger opp innkallinger og sender vennlige påminnelser som faktisk blir lest. Færre no-shows, fullere kalender.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon icon-rose" aria-hidden="true">💬</div>
+            <h3>Pris og forsikring</h3>
+            <p>Svarer presist på det pasientene lurer mest på: hva koster det, hva dekkes, og hva skjer i timen.</p>
+          </div>
+          <div class="card reveal reveal-d1">
+            <div class="card-icon icon-teal" aria-hidden="true">🌍</div>
+            <h3>Snakker alle språk</h3>
+            <p>Norsk, engelsk, polsk, arabisk – Smila møter pasientene på over 40 språk, med samme varme tone.</p>
+          </div>
+          <div class="card reveal reveal-d2">
+            <div class="card-icon" aria-hidden="true">📊</div>
+            <h3>Innsikt og rapporter</h3>
+            <p>Se hva pasientene spør om, når de tar kontakt og hvor mange bookinger Smila henter inn hver uke.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistikk -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="stats-band reveal">
+          <div class="stats-grid">
+            <div>
+              <span class="stat-number">24/7</span>
+              <span class="stat-label">Alltid tilgjengelig – også i helger og ferier</span>
+            </div>
+            <div>
+              <span class="stat-number" data-count="38" data-prefix="+" data-suffix=" %">+38 %</span>
+              <span class="stat-label">Flere bookinger i snitt etter tre måneder</span>
+            </div>
+            <div>
+              <span class="stat-number" data-count="5" data-prefix="&lt; " data-suffix=" sek">&lt; 5 sek</span>
+              <span class="stat-label">Gjennomsnittlig svartid på henvendelser</span>
+            </div>
+            <div>
+              <span class="stat-number" data-count="120" data-suffix="+">120+</span>
+              <span class="stat-label">Klinikker smiler bredere med Smila</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slik kommer du i gang -->
+    <section class="section">
+      <div class="container">
+        <div class="split">
+          <div class="reveal">
+            <p class="eyebrow">Enkelt å komme i gang</p>
+            <h2>Live på under <span class="accent-italic">14 dager</span></h2>
+            <p class="lead">Ingen IT-prosjekter, ingen konsulenttimer i det uendelige. Vi setter opp Smila sammen med dere – og hun blir bedre for hver dag.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="setup.html">Se hele oppsettet</a>
+            </div>
+          </div>
+          <div class="steps reveal reveal-d1">
+            <div class="step">
+              <div>
+                <h3>Vi blir kjent</h3>
+                <p>Smila lærer om klinikken din: behandlinger, priser, åpningstider og hvordan dere snakker med pasientene.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Vi kobler til</h3>
+                <p>Sikker integrasjon mot kalender og journalsystem, slik at Smila kan booke timer – ikke bare snakke om dem.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Dere går live</h3>
+                <p>Smila tar imot pasientene på nettsiden, telefonen og SMS – og teamet ditt puster lettet ut.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sitater -->
+    <section class="section dollhouse-section">
+      <div class="container">
+        <div class="center reveal">
+          <p class="eyebrow">Fra klinikkene</p>
+          <h2>Ikke ta vårt ord for det</h2>
+        </div>
+        <div class="quote-grid">
+          <div class="quote-card reveal">
+            <blockquote>Vi våknet til åtte nye bookinger etter helgen. Åtte! Smila hadde tatt dem alle mens vi var hjemme.</blockquote>
+            <div class="quote-who">
+              <span class="avatar av-primary" aria-hidden="true">ML</span>
+              <div>
+                <strong>Marte Lindvik</strong>
+                <small>Tannlege og eier, Smil Tannhelse Oslo</small>
+              </div>
+            </div>
+          </div>
+          <div class="quote-card reveal reveal-d1">
+            <blockquote>Resepsjonen vår har endelig tid til pasientene som faktisk står i døren. Telefonkøen er borte.</blockquote>
+            <div class="quote-who">
+              <span class="avatar" aria-hidden="true">JE</span>
+              <div>
+                <strong>Jonas Eide</strong>
+                <small>Daglig leder, Eide Tannklinikk Bergen</small>
+              </div>
+            </div>
+          </div>
+          <div class="quote-card reveal reveal-d2">
+            <blockquote>Jeg var skeptisk til AI. Men Smila føles ikke som en robot – pasientene skryter av servicen.</blockquote>
+            <div class="quote-who">
+              <span class="avatar av-gold" aria-hidden="true">AH</span>
+              <div>
+                <strong>Amira Haddad</strong>
+                <small>Tannlege, Trondheim Tannlegesenter</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Klar for å møte Smila?</h2>
+          <p>Book en uforpliktende demo, så viser vi hvordan Smila kan svare, booke og smile for akkurat din klinikk.</p>
+          <a class="btn btn-light" href="contact.html">Book en demo</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">smila<span>.</span></a>
+          <p>Kunstig intelligens med ekte omsorg. Smila svarer, booker og avlaster – så klinikken din kan konsentrere seg om pasientene.</p>
+        </div>
+        <div>
+          <h4>Utforsk</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Hjem</a></li>
+            <li><a href="setup.html">Kom i gang</a></li>
+            <li><a href="about.html">Om oss</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kontakt</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:hei@smila.no">hei@smila.no</a></li>
+            <li><a href="tel:+4721000000">+47 21 00 00 00</a></li>
+            <li><a href="contact.html">Storgata 12, 0155 Oslo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Ressurser</h4>
+          <ul class="footer-links">
+            <li><a href="faq.html">Ofte stilte spørsmål</a></li>
+            <li><a href="setup.html">Integrasjoner</a></li>
+            <li><a href="about.html">Historien vår</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Smila AS. Alle rettigheter reservert.</span>
+        <span>Demoside – designkonsept inspirert av <a href="https://kriss.ai" rel="noopener">kriss.ai</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
