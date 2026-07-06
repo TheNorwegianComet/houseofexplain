@@ -10,7 +10,7 @@ hjelper til i hvert enkelt rom.
 
 | Side | Fil | Innhold |
 |---|---|---|
-| Hjem | `index.html` | Hero med animert chat-demo, interaktivt klinikk-«dukkehus», funksjoner, statistikk, kundesitater og CTA |
+| Hjem | `index.html` | Scrolldrevet reise gjennom klinikk-«dukkehuset» (kameraet zoomer inn rom for rom), chat-demo, funksjoner, statistikk, kundesitater og CTA |
 | Kom i gang | `setup.html` | Oppsett i fire steg (tidslinje), sjekkliste, integrasjoner og trygghet/personvern |
 | Om oss | `about.html` | Historien, verdier, team og nøkkeltall |
 | FAQ | `faq.html` | Ofte stilte spørsmål i fire grupper med trekkspill |
@@ -19,10 +19,11 @@ hjelper til i hvert enkelt rom.
 ## Teknisk
 
 - Ren statisk HTML/CSS/JS – ingen byggesteg eller avhengigheter
-- `assets/css/style.css` – felles designsystem (varm fargepalett, Fraunces + DM Sans)
-- `assets/js/main.js` – mobilmeny, scroll-animasjoner, tellere, dukkehus-interaksjon,
-  chat-demo, FAQ-trekkspill og skjemahåndtering
-- Respekterer `prefers-reduced-motion` og har fokus-stiler for tastaturnavigasjon
+- `assets/css/style.css` – felles designsystem i kriss.ai-paletten
+  (greige `#D1CACC` + nesten-svart `#0F0F0F` + én oransje aksent, Instrument Sans)
+- `assets/js/main.js` – scrolldrevet «kamera» gjennom klinikken, egendefinert markør,
+  mobilmeny, scroll-animasjoner, tellere, chat-demo, FAQ-trekkspill og skjemahåndtering
+- Mobil og `prefers-reduced-motion` får en statisk, klikkbar variant av dukkehuset
 
 ## Kjør lokalt
 

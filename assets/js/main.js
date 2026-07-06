@@ -25,9 +25,41 @@
   }
 
   if (header) {
-    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const onHeaderScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
+    onHeaderScroll();
+    window.addEventListener("scroll", onHeaderScroll, { passive: true });
+  }
+
+  /* ---------- Egendefinert markør ---------- */
+
+  if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
+    const dot = document.createElement("div");
+    dot.className = "cursor-dot";
+    document.body.appendChild(dot);
+
+    let tx = 0, ty = 0, x = 0, y = 0, seen = false;
+
+    window.addEventListener("mousemove", (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!seen) {
+        seen = true;
+        x = tx;
+        y = ty;
+        dot.classList.add("is-visible");
+      }
+      const hot = e.target.closest && e.target.closest("a, button, summary, input, select, textarea, .dh-room, .room-chip");
+      dot.classList.toggle("is-grown", Boolean(hot));
+    });
+
+    const follow = () => {
+      x += (tx - x) * 0.16;
+      y += (ty - y) * 0.16;
+      dot.style.left = x + "px";
+      dot.style.top = y + "px";
+      requestAnimationFrame(follow);
+    };
+    follow();
   }
 
   /* ---------- Scroll-avsløring ---------- */
@@ -87,7 +119,7 @@
     counters.forEach((el) => cio.observe(el));
   }
 
-  /* ---------- Dukkehuset: interaktiv klinikk ---------- */
+  /* ---------- Dukkehuset: scroll-reise og statisk fallback ---------- */
 
   const ROOMS = {
     resepsjon: {
@@ -115,7 +147,7 @@
       text:
         "Mens tannlegen jobber, jobber Smila i bakgrunnen: journalnotater, prosedyrer og retningslinjer er aldri mer enn ett spørsmål unna.",
       points: [
-        "Rask oppslag i prosedyrer og retningslinjer",
+        "Raske oppslag i prosedyrer og retningslinjer",
         "Forslag til journaltekst som tannlegen godkjenner",
         "Henter frem pasienthistorikk på sekunder",
       ],
@@ -132,16 +164,36 @@
     },
   };
 
+  const journey = document.querySelector(".journey");
+  const scene = document.getElementById("dh-scene");
   const dollhouse = document.querySelector(".dollhouse-svg");
   const roomPanel = document.getElementById("room-panel-content");
   const roomChips = document.querySelectorAll(".room-chip");
 
-  if (dollhouse && roomPanel) {
+  if (journey && scene && dollhouse) {
+    const head = document.getElementById("journey-head");
+    const cards = journey.querySelectorAll(".jroom");
+    const dots = journey.querySelectorAll(".journey-progress i");
     const roomGroups = dollhouse.querySelectorAll(".dh-room");
+
+    // Rekkefølgen på "kamera"-stoppene: oversikt, så rom for rom
+    const ORDER = [null, "resepsjon", "venterom", "behandling", "kirurgi"];
+    const KEYS = [
+      { s: 1, x: 0, y: 0 },
+      { s: 2.05, x: 19.2, y: -24.2 },
+      { s: 2.05, x: -19.2, y: -24.2 },
+      { s: 2.05, x: 19.2, y: 4.2 },
+      { s: 2.05, x: -19.2, y: 4.2 },
+    ];
+
+    const mq = window.matchMedia("(max-width: 960px)");
+    const isStatic = () => mq.matches || prefersReducedMotion;
+
+    /* Fallback-panelet (statisk modus) */
 
     const renderRoom = (key) => {
       const room = ROOMS[key];
-      if (!room) return;
+      if (!room || !roomPanel) return;
 
       const swap = () => {
         roomPanel.innerHTML =
@@ -163,29 +215,107 @@
       dollhouse.classList.add("has-active");
       roomGroups.forEach((g) => g.classList.toggle("active", g.dataset.room === key));
       roomChips.forEach((c) => {
-        const isActive = c.dataset.room === key;
-        c.classList.toggle("active", isActive);
-        c.setAttribute("aria-pressed", String(isActive));
+        const on = c.dataset.room === key;
+        c.classList.toggle("active", on);
+        c.setAttribute("aria-pressed", String(on));
       });
       renderRoom(key);
     };
 
+    roomChips.forEach((c) => c.addEventListener("click", () => setActive(c.dataset.room)));
+
+    /* Scroll-drevet kamera (dynamisk modus) */
+
+    const smooth = (t) => {
+      t = Math.max(0, Math.min(1, t));
+      return t * t * (3 - 2 * t);
+    };
+
+    const applyState = (state) => {
+      cards.forEach((c) => c.classList.toggle("active", Number(c.dataset.state) === state));
+      dots.forEach((d, idx) => d.classList.toggle("active", idx === state));
+      const key = ORDER[state];
+      dollhouse.classList.toggle("has-active", Boolean(key));
+      roomGroups.forEach((g) => g.classList.toggle("active", g.dataset.room === key));
+    };
+
+    const viewportEl = journey.querySelector(".dh-viewport");
+    const S_MAX = 2.05;
+
+    const onScroll = () => {
+      if (isStatic()) return;
+      const total = journey.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      const p = Math.max(0, Math.min(1, -journey.getBoundingClientRect().top / total));
+      const f = p * 4;
+      const i = Math.min(Math.floor(f), 3);
+      const t = smooth((f - i - 0.32) / 0.36);
+      const a = KEYS[i];
+      const b = KEYS[i + 1];
+      const s = a.s + (b.s - a.s) * t;
+
+      // Ekstra forskyvning så det aktive rommet midtstilles i selve
+      // viewporten (litt mot venstre, siden teksten ligger til høyre)
+      const vpr = viewportEl.getBoundingClientRect();
+      const sw = scene.offsetWidth || 1;
+      const sh = scene.offsetHeight || 1;
+      const zf = Math.max(0, (s - 1) / (S_MAX - 1));
+      const ex = (((window.innerWidth * 0.4 - (vpr.left + vpr.width / 2)) / sw) * 100 / s) * zf;
+      const ey = (((window.innerHeight * 0.52 - (vpr.top + vpr.height / 2)) / sh) * 100 / s) * zf;
+
+      const x = a.x + (b.x - a.x) * t + ex;
+      const y = a.y + (b.y - a.y) * t + ey;
+      scene.style.transform = "scale(" + s.toFixed(3) + ") translate(" + x.toFixed(2) + "%, " + y.toFixed(2) + "%)";
+
+      const fade = Math.max(0, Math.min(1, (f - 0.12) / 0.45));
+      head.style.opacity = String(1 - fade);
+      head.style.transform = "translateY(" + (-26 * fade).toFixed(1) + "px)";
+      head.style.visibility = fade >= 1 ? "hidden" : "";
+
+      applyState(Math.max(0, Math.min(4, Math.round(f))));
+    };
+
+    const jumpTo = (key) => {
+      const idx = ORDER.indexOf(key);
+      if (idx < 1) return;
+      const total = journey.offsetHeight - window.innerHeight;
+      window.scrollTo({
+        top: journey.offsetTop + (idx / 4) * total,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    };
+
     roomGroups.forEach((g) => {
-      g.addEventListener("click", () => setActive(g.dataset.room));
+      const activate = () => (isStatic() ? setActive(g.dataset.room) : jumpTo(g.dataset.room));
+      g.addEventListener("click", activate);
       g.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          setActive(g.dataset.room);
+          activate();
         }
       });
     });
 
-    roomChips.forEach((c) => c.addEventListener("click", () => setActive(c.dataset.room)));
+    const applyMode = () => {
+      if (isStatic()) {
+        journey.classList.add("journey-static");
+        scene.style.transform = "";
+        head.style.opacity = "";
+        head.style.transform = "";
+        head.style.visibility = "";
+        setActive("resepsjon");
+      } else {
+        journey.classList.remove("journey-static");
+        onScroll();
+      }
+    };
 
-    setActive("resepsjon");
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", applyMode);
+    applyMode();
   }
 
-  /* ---------- Chat-demo i hero ---------- */
+  /* ---------- Chat-demo ---------- */
 
   const chatBody = document.getElementById("chat-body");
 
